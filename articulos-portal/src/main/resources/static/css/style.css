@@ -1,0 +1,374 @@
+:root {
+    --csic-red: #9c2f2f;
+    --csic-red-dark: #7f2222;
+    --csic-blue: #0f4c81;
+    --csic-blue-dark: #0a3559;
+    --bg: #f6f7f8;
+    --surface: #ffffff;
+    --border: #d9d9d9;
+    --border-soft: #ececec;
+    --text: #2b2b2b;
+    --muted: #666666;
+    --label: #333333;
+    --success-bg: #eef7ea;
+    --success-text: #2f6b1f;
+    --closed-bg: #f3f3f3;
+    --closed-text: #555555;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+a {
+    color: var(--csic-red);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--csic-red-dark);
+    text-decoration: underline;
+}
+
+.site-header {
+    background: linear-gradient(135deg, var(--csic-blue-dark), var(--csic-blue));
+    color: white;
+    padding: 22px 0;
+}
+
+.container {
+    width: min(1100px, 94%);
+    margin: 0 auto;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.brand-top {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    opacity: 0.92;
+}
+
+.brand-title {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.brand-subtitle {
+    margin: 0;
+    font-size: 15px;
+    opacity: 0.95;
+}
+
+.hero-search,
+.panel,
+.detail-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.hero-search {
+    max-width: 760px;
+    margin: 42px auto 0;
+    text-align: center;
+    padding: 30px 28px;
+}
+
+.panel {
+    margin-top: 26px;
+    padding: 22px;
+}
+
+.detail-panel {
+    margin-top: 26px;
+    padding: 0;
+}
+
+.page-title {
+    margin: 0 0 10px;
+    color: var(--csic-blue-dark);
+    font-size: 28px;
+}
+
+.page-intro {
+    margin: 0;
+    color: var(--muted);
+}
+
+.search-form {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.search-form input[type="text"] {
+    flex: 1;
+    min-width: 260px;
+    max-width: 520px;
+    padding: 12px 14px;
+    border: 1px solid #bfc7cf;
+    font-size: 16px;
+    background: white;
+}
+
+.search-form input[type="text"]:focus {
+    outline: none;
+    border-color: var(--csic-blue);
+}
+
+.button {
+    display: inline-block;
+    background: var(--csic-blue);
+    color: white;
+    border: 1px solid var(--csic-blue);
+    padding: 12px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: var(--csic-blue-dark);
+    color: white;
+    text-decoration: none;
+}
+
+.empty-state {
+    margin-top: 22px;
+    padding: 18px;
+    background: #fff8e8;
+    border: 1px solid #ead29c;
+    color: #7a5d1a;
+}
+
+.results-table-wrap {
+    margin-top: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.results-table thead {
+    background: #f3f3f3;
+}
+
+.results-table th,
+.results-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+    font-size: 15px;
+}
+
+.results-table th {
+    color: #444;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.results-table td.title-cell a {
+    color: var(--csic-red);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.35;
+}
+
+.results-table td.title-cell a:hover {
+    color: var(--csic-red-dark);
+}
+
+.results-table td.year-cell {
+    white-space: nowrap;
+    width: 110px;
+    font-weight: 700;
+    color: #333;
+}
+
+.results-table td.type-cell,
+.results-table td.access-cell {
+    white-space: nowrap;
+    width: 140px;
+}
+
+.results-table td.author-cell {
+    color: #6c4b4b;
+    font-style: italic;
+    width: 220px;
+}
+
+.title-main {
+    margin-bottom: 8px;
+}
+
+.title-meta {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.result-summary-inline {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.badge-open {
+    background: var(--success-bg);
+    color: var(--success-text);
+}
+
+.badge-closed {
+    background: var(--closed-bg);
+    color: var(--closed-text);
+}
+
+.detail-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.detail-table th,
+.detail-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-soft);
+    text-align: left;
+    vertical-align: top;
+}
+
+.detail-table th {
+    width: 220px;
+    color: var(--label);
+    font-size: 15px;
+    font-weight: 700;
+    background: #fafafa;
+}
+
+.detail-table td {
+    font-size: 15px;
+    color: var(--text);
+}
+
+.detail-title {
+    color: var(--csic-red);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.detail-muted {
+    color: var(--muted);
+}
+
+.fulltext-cell,
+.summary-cell {
+    white-space: pre-line;
+    line-height: 1.65;
+}
+
+.nav-links {
+    margin-top: 24px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.detail-actions {
+    padding: 18px 0 8px;
+}
+
+.footer-space {
+    height: 40px;
+}
+
+@media (max-width: 900px) {
+    .results-table thead {
+        display: none;
+    }
+
+    .results-table,
+    .results-table tbody,
+    .results-table tr,
+    .results-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .results-table tr {
+        border-bottom: 1px solid var(--border);
+        padding: 10px 0;
+    }
+
+    .results-table td {
+        border: none;
+        padding: 6px 14px;
+    }
+
+    .results-table td::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 4px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--csic-blue-dark);
+        text-transform: uppercase;
+    }
+
+    .detail-table,
+    .detail-table tbody,
+    .detail-table tr,
+    .detail-table th,
+    .detail-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .detail-table th {
+        border-bottom: none;
+        padding-bottom: 4px;
+        background: white;
+    }
+
+    .detail-table td {
+        padding-top: 0;
+    }
+
+    .brand-title {
+        font-size: 24px;
+    }
+
+    .hero-search {
+        padding: 22px 18px;
+    }
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados de búsqueda</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="site-header">
+    <div class="container">
+        <div class="brand">
+            <div class="brand-top">CSIC · Repositorio de investigación</div>
+            <h1 class="brand-title">Resultados de búsqueda</h1>
+            <p class="brand-subtitle">Consulta y exploración de publicaciones científicas</p>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <section class="panel">
+        <h2 class="page-title">Consulta realizada</h2>
+        <p class="page-intro">
+            Has buscado:
+            <strong th:text="${query}">texto buscado</strong>
+        </p>
+    </section>
+
+    <div th:if="${resultados.isEmpty()}" class="empty-state">
+        No se han encontrado artículos para esa búsqueda.
+    </div>
+
+    <section th:unless="${resultados.isEmpty()}" class="results-table-wrap">
+        <table class="results-table">
+            <thead>
+            <tr>
+                <th>Acceso</th>
+                <th>Fecha publ.</th>
+                <th>Título</th>
+                <th>Autor(es)</th>
+                <th>Tipo</th>
+            </tr>
+            </thead>
+            <form th:action="@{/buscar}" method="get">
+                <input type="text" name="q" th:value="${query}" placeholder="Buscar artículos">
+
+                <select name="sort">
+                    <option value="">Sin orden específico</option>
+                    <option value="anio asc" th:selected="${sort == 'anio asc'}">Año ascendente</option>
+                    <option value="anio desc" th:selected="${sort == 'anio desc'}">Año descendente</option>
+                </select>
+
+                <select name="oa">
+                    <option value="" th:selected="${oa == null or oa == ''}">Todos</option>
+                    <option value="true" th:selected="${oa == 'true'}">Acceso abierto</option>
+                    <option value="false" th:selected="${oa == 'false'}">Acceso cerrado</option>
+                </select>
+
+                <button type="submit">Buscar</button>
+            </form>
+            <tbody>
+            <tr th:each="articulo : ${resultados}">
+                <td class="access-cell" data-label="Acceso">
+                    <span th:if="${articulo.accesoAbierto}" class="badge badge-open">Abierto</span>
+                    <span th:unless="${articulo.accesoAbierto}" class="badge badge-closed">Restringido</span>
+                </td>
+
+                <td class="year-cell" data-label="Fecha publ.">
+                    <span th:text="${articulo.anio}">2024</span>
+                </td>
+
+                <td class="title-cell" data-label="Título">
+                    <div class="title-main">
+                        <a th:href="@{/articulo(doi=${articulo.doi})}"
+                           th:text="${articulo.titulo}">Título</a>
+                    </div>
+                    <div class="title-meta">
+                        DOI: <span th:text="${articulo.doi}">doi</span>
+                        · Centro: <span th:text="${articulo.centroCSIC}">URICI</span>
+                    </div>
+                    <div class="result-summary-inline">
+                        <span th:text="${articulo.resumen}">Resumen</span>
+                    </div>
+                </td>
+
+                <td class="author-cell" data-label="Autor(es)">
+                    <span th:text="${articulo.autores}">autores</span>
+                </td>
+
+                <td class="type-cell" data-label="Tipo">
+                    <span th:text="${articulo.tipoDocumento}">articulo</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <div class="nav-links">
+        <a th:href="@{/}" class="button">Nueva búsqueda</a>
+    </div>
+
+    <div class="footer-space"></div>
+</main>
+</body>
+</html>

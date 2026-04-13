@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle del artículo</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="site-header">
+    <div class="container">
+        <div class="brand">
+            <div class="brand-top">CSIC · Repositorio de investigación</div>
+            <h1 class="brand-title">Detalle del artículo</h1>
+            <p class="brand-subtitle">Visualización completa del registro científico</p>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <section th:if="${articulo == null}" class="panel">
+        <h2 class="page-title">Artículo no encontrado</h2>
+        <p class="page-intro">No existe ningún artículo con ese DOI.</p>
+
+        <div class="nav-links">
+            <a th:href="@{/}" class="button">Volver al inicio</a>
+        </div>
+    </section>
+
+    <section th:unless="${articulo == null}" class="detail-panel">
+        <table class="detail-table">
+            <tbody>
+            <tr>
+                <th>Título:</th>
+                <td>
+                    <p class="detail-title" th:text="${articulo.titulo}">Título del artículo</p>
+                </td>
+            </tr>
+
+            <tr>
+                <th>Autor:</th>
+                <td th:text="${articulo.autores}">Autores</td>
+            </tr>
+
+            <tr>
+                <th>DOI:</th>
+                <td>
+                    <a th:href="@{'https://doi.org/' + ${articulo.doi}}" target="_blank" rel="noopener noreferrer"
+                       th:text="${articulo.doi}">doi</a>
+                </td>
+            </tr>
+
+            <tr>
+                <th>Fecha de publicación:</th>
+                <td th:text="${articulo.anio}">2024</td>
+            </tr>
+
+            <tr>
+                <th>Editor:</th>
+                <td>CSIC · <span th:text="${articulo.centroCSIC}">URICI</span></td>
+            </tr>
+
+            <tr>
+                <th>Tipo:</th>
+                <td th:text="${articulo.tipoDocumento}">articulo</td>
+            </tr>
+
+            <tr>
+                <th>Acceso:</th>
+                <td>
+                    <span th:if="${articulo.accesoAbierto}" class="badge badge-open">Acceso abierto</span>
+                    <span th:unless="${articulo.accesoAbierto}" class="badge badge-closed">Acceso restringido</span>
+                </td>
+            </tr>
+
+            <tr>
+                <th>Resumen:</th>
+                <td class="summary-cell" th:text="${articulo.resumen}">
+                    Resumen
+                </td>
+            </tr>
+
+            <tr>
+                <th>Descripción:</th>
+                <td class="detail-muted">
+                    Registro científico incorporado al portal de ejemplo para consulta, recuperación
+                    y visualización de publicaciones académicas.
+                </td>
+            </tr>
+
+            <tr>
+                <th>Texto completo:</th>
+                <td class="fulltext-cell" th:text="${articulo.textoCompleto}">
+                    Texto completo
+                </td>
+            </tr>
+
+            <tr>
+                <th>URI:</th>
+                <td>
+                    <a th:href="@{/articulo(doi=${articulo.doi})}"
+                       th:text="@{/articulo(doi=${articulo.doi})}">URI</a>
+                </td>
+            </tr>
+
+            <tr>
+                <th>Colección:</th>
+                <td>
+                    <span th:text="${articulo.centroCSIC}">URICI</span>
+                    <span> / Publicaciones científicas</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <div class="detail-actions">
+        <div class="nav-links">
+            <a th:href="@{/}" class="button">Inicio</a>
+            <a href="javascript:history.back()">Volver a resultados</a>
+        </div>
+    </div>
+
+    <div class="footer-space"></div>
+</main>
+</body>
+</html>

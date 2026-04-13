@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Portal de artículos CSIC</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="site-header">
+    <div class="container">
+        <div class="brand">
+            <div class="brand-top">CSIC · Repositorio de investigación</div>
+            <h1 class="brand-title">Portal de artículos científicos</h1>
+            <p class="brand-subtitle">Consulta publicaciones, resúmenes y contenido documental</p>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <section class="hero-search">
+        <h2 class="page-title">Buscar publicaciones</h2>
+        <p class="page-intro">
+            Consulta artículos científicos por título o autor dentro del portal.
+        </p>
+
+        <form th:action="@{/buscar}" method="get" class="search-form">
+            <input type="text" name="q" placeholder="Ej.: inteligencia artificial, Santos, bibliotecas...">
+            <button type="submit" class="button">Buscar</button>
+        </form>
+    </section>
+
+    <div class="footer-space"></div>
+</main>
+</body>
+</html>
